@@ -1,0 +1,21 @@
+{
+  "dataset": "finpilot_xgboost_test_dataset_1000.csv",
+  "rows": 1000,
+  "target": "health_score",
+  "features": [
+    "monthly_income",
+    "monthly_expense",
+    "monthly_savings",
+    "savings_rate",
+    "budget_utilization",
+    "goal_progress",
+    "income_stability",
+    "expense_stability"
+  ],
+  "split": "random 80/20, random_state=42",
+  "mae": 1.0129,
+  "rmse": 1.3041,
+  "r2": 0.9881,
+  "status": "PROVISIONAL_SYNTHETIC_OR_UNVERIFIED_LABELS",
+  "warning": "The supplied file is named a test dataset and its health_score label provenance is undocumented. Metrics demonstrate pipeline execution only; they do not establish real-world financial validity."
+}
