@@ -72,6 +72,7 @@ export default function AssistantPage() {
   }, [user, activeId]);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- History is fetched asynchronously.
     loadConversations();
   }, [loadConversations]);
 
@@ -95,6 +96,7 @@ export default function AssistantPage() {
   }, [user, activeId]);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- Reset or fetch messages for the selected chat.
     loadMessages();
   }, [loadMessages]);
 
@@ -156,6 +158,7 @@ export default function AssistantPage() {
       setActiveId(conversationId);
       setConversations((old) => [data as Conversation, ...old]);
     }
+    if (!conversationId) { toast.error("Could not start chat."); return; }
 
     const userRow = {
       conversation_id: conversationId,

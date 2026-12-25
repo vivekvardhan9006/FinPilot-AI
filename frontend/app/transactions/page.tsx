@@ -299,7 +299,7 @@ export default function TransactionsPage() {
                       <TableCell className="hidden text-slate-400 md:table-cell">{t.paymentMethod}</TableCell>
                       <TableCell className="text-right">
                         <div className="flex justify-end gap-1">
-                          <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => setEditing(t)} aria-label={`Edit ${t.title}`}>
+                          <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => { setEditing(t); setFormOpen(true); }} aria-label={`Edit ${t.title}`}>
                             <Pencil className="h-3.5 w-3.5" aria-hidden />
                           </Button>
                           <Button variant="ghost" size="icon" className="h-8 w-8 text-red-400 hover:text-red-300" onClick={() => setDeleting(t)} aria-label={`Delete ${t.title}`}>
@@ -330,7 +330,7 @@ export default function TransactionsPage() {
         )}
       </Card>
 
-      <TransactionFormDialog open={formOpen} onOpenChange={setFormOpen} editing={editing} />
+      {formOpen && <TransactionFormDialog open={formOpen} onOpenChange={(open) => { setFormOpen(open); if (!open) setEditing(null); }} editing={editing} />}
       <DeleteTransactionDialog txn={deleting} onClose={() => setDeleting(null)} />
 
       <Dialog open={!!viewing} onOpenChange={(o) => !o && setViewing(null)}>

@@ -35,7 +35,7 @@ const schema = z
   .object({
     title: z.string().min(2, "Title is required").max(80, "Keep it under 80 characters"),
     amount: z
-      .number({ invalid_type_error: "Amount is required" })
+      .number({ error: "Amount is required" })
       .positive("Amount must be greater than zero")
       .max(100000000, "Amount is unrealistically large"),
     type: z.enum(["income", "expense"]),
@@ -85,22 +85,6 @@ export function TransactionFormDialog({
     },
   });
 
-  React.useEffect(() => {
-    if (open) {
-      form.reset({
-        title: editing?.title ?? "",
-        amount: (editing?.amount ?? "") as unknown as number,
-        type: editing?.type ?? "expense",
-        category: editing?.category ?? "",
-        date: editing?.date ?? todayISO(),
-        paymentMethod: editing?.paymentMethod ?? "UPI",
-        notes: editing?.notes ?? "",
-      });
-      setType(editing?.type ?? "expense");
-      setCategory(editing?.category ?? "");
-      setPaymentMethod(editing?.paymentMethod ?? "UPI");
-    }
-  }, [open, editing, form]);
 
   const categories = type === "expense" ? EXPENSE_CATEGORIES : INCOME_CATEGORIES;
 

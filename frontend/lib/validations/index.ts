@@ -23,7 +23,7 @@ export const registerSchema = z
       .regex(/[A-Za-z]/, "Include at least one letter")
       .regex(/\d/, "Include at least one number"),
     confirmPassword: z.string(),
-    terms: z.literal(true, { errorMap: () => ({ message: "You must accept the terms" }) }),
+    terms: z.literal(true, { error: "You must accept the terms" }),
   })
   .refine((v) => v.password === v.confirmPassword, {
     path: ["confirmPassword"],
@@ -35,7 +35,7 @@ export const transactionSchema = z
   .object({
     title: z.string().min(2, "Title is required").max(80, "Keep it under 80 characters"),
     amount: z
-      .number({ invalid_type_error: "Amount is required" })
+      .number({ error: "Amount is required" })
       .positive("Amount must be greater than zero")
       .max(100000000, "Amount is unrealistically large"),
     type: z.enum(["income", "expense"]),
@@ -56,9 +56,9 @@ export type TransactionValues = z.infer<typeof transactionSchema>;
 
 export const budgetSchema = z
   .object({
-    category: z.enum(EXPENSE_CATEGORIES),
+    category: z.enum(EXPENSE_CATEGORIES, { error: "Select a category" }),
     limit: z
-      .number({ invalid_type_error: "Budget amount is required" })
+      .number({ error: "Budget amount is required" })
       .positive("Budget must be greater than zero")
       .max(10000000, "Budget is unrealistically large"),
     period: z.enum(["monthly", "custom"]),
@@ -74,7 +74,7 @@ export type BudgetValues = z.infer<typeof budgetSchema>;
 export const goalSchema = z.object({
   title: z.string().min(2, "Goal title is required").max(60, "Keep it under 60 characters"),
   targetAmount: z
-    .number({ invalid_type_error: "Target amount is required" })
+    .number({ error: "Target amount is required" })
     .positive("Target must be greater than zero")
     .max(100000000, "Target is unrealistically large"),
   targetDate: isoDate.refine((d) => d >= new Date().toISOString().slice(0, 10), {
@@ -86,7 +86,7 @@ export type GoalValues = z.infer<typeof goalSchema>;
 
 export const contributionSchema = z.object({
   amount: z
-    .number({ invalid_type_error: "Contribution amount is required" })
+    .number({ error: "Contribution amount is required" })
     .positive("Contribution must be greater than zero"),
   date: isoDate,
   note: z.string().max(200).optional(),
@@ -100,7 +100,7 @@ export const profileSchema = z.object({
     .string()
     .regex(/^$|^\+?[0-9]{10,13}$/, "Enter a valid phone number"),
   monthlyIncome: z
-    .number({ invalid_type_error: "Monthly income is required" })
+    .number({ error: "Monthly income is required" })
     .min(0, "Income cannot be negative"),
   currency: z.enum(["INR", "USD", "EUR", "GBP"]),
 });

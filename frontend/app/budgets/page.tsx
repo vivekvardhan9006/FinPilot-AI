@@ -181,7 +181,7 @@ export default function BudgetsPage() {
         </div>
       )}
 
-      <BudgetFormDialog open={formOpen} onOpenChange={setFormOpen} editing={editing} />
+      {formOpen && <BudgetFormDialog open={formOpen} onOpenChange={setFormOpen} editing={editing} />}
 
       <ConfirmDialog
         open={!!deleting}
@@ -252,19 +252,6 @@ function BudgetFormDialog({
     },
   });
 
-  React.useEffect(() => {
-    if (open) {
-      form.reset({
-        category: editing?.category as BudgetValues["category"] | undefined,
-        limit: editing?.limit ?? ("" as unknown as number),
-        period: editing?.period ?? "monthly",
-        startDate: editing?.startDate ?? new Date(new Date().getFullYear(), new Date().getMonth(), 1).toISOString().slice(0, 10),
-        endDate: editing?.endDate ?? new Date(new Date().getFullYear(), new Date().getMonth() + 1, 0).toISOString().slice(0, 10),
-      });
-      setCategory(editing?.category ?? "");
-      setPeriod(editing?.period ?? "monthly");
-    }
-  }, [open, editing, form]);
 
   const submit = form.handleSubmit(async (values) => {
     const error = editing

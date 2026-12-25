@@ -26,7 +26,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" className="dark" data-scroll-behavior="smooth">
       <body className="min-h-screen bg-[#111114] text-[#E4E4E9] antialiased">
         <StoreProvider>
           <AppShell>{children}</AppShell>

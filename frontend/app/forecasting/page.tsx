@@ -120,7 +120,7 @@ export default function ForecastingPage() {
       <div className="flex items-start gap-2 rounded-lg border border-slate-700 bg-slate-900/60 p-4 text-xs text-slate-300">
         <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" aria-hidden />
         <p>
-          Forecasts are estimates, not guarantees. The model uses only your authenticated account's
+          Forecasts are estimates, not guarantees. The model uses only your authenticated account&apos;s
           expense transactions. It requires at least 30 distinct expense dates and will not create
           artificial transaction history to bypass that requirement.
         </p>

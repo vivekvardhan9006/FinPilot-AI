@@ -228,6 +228,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   // load data on sign-in
   useEffect(() => {
     if (user) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- Sync account data when authentication changes.
       fetchAll(user.id);
     } else {
       setData({ ...EMPTY });

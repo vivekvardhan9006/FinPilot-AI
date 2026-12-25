@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
 import { Loader2, LogOut, ShieldCheck } from "lucide-react";
@@ -37,6 +37,7 @@ export default function SettingsPage() {
       currency: profile.currency as ProfileValues["currency"],
     },
   });
+  const currency = useWatch({ control: form.control, name: "currency" });
 
   const submit = form.handleSubmit(async (values) => {
     setSavingProfile(true);
@@ -114,7 +115,7 @@ export default function SettingsPage() {
             <div className="space-y-2">
               <Label>Preferred currency</Label>
               <Select
-                value={form.watch("currency")}
+                value={currency}
                 onValueChange={(v) => form.setValue("currency", v as ProfileValues["currency"])}
               >
                 <SelectTrigger>
@@ -182,6 +183,7 @@ export default function SettingsPage() {
                 onClick={async () => {
                   await logout();
                   toast.success("Signed out successfully.");
+                  // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- Hard navigation clears in-memory account state after logout.
                   window.location.href = "/login";
                 }}
               >

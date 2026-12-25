@@ -131,7 +131,7 @@ export default function DashboardPage() {
     [transactions]
   );
 
-  const insights = useMemo(() => {
+  const insights = (() => {
     const out: { text: string; tone: "info" | "warn" | "good" }[] = [];
     if (expenseCats[0] && prevTxns.length > 0) {
       const prev = categoryTotals(prevTxns, "expense").find((c) => c.category === expenseCats[0].category)?.amount ?? 0;
@@ -149,7 +149,7 @@ export default function DashboardPage() {
       out.push({ text: `Savings rate is ${Math.round(rate)}%. Reviewing recurring expenses could improve it.`, tone: "info" });
     }
     return out.slice(0, 4);
-  }, [expenseCats, prevTxns, activeBudgets, rate, income]);
+  })();
 
   const displayName = profile?.fullName?.split(" ")[0] ?? user?.email?.split("@")[0] ?? "there";
 
@@ -411,7 +411,7 @@ export default function DashboardPage() {
         </Card>
       </div>
 
-      <TransactionFormDialog open={!!editTxn} onOpenChange={(o) => !o && setEditTxn(null)} editing={editTxn} />
+      {editTxn && <TransactionFormDialog open={!!editTxn} onOpenChange={(o) => !o && setEditTxn(null)} editing={editTxn} />}
       <DeleteTransactionDialog txn={deleteTxn} onClose={() => setDeleteTxn(null)} />
     </div>
   );

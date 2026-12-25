@@ -108,7 +108,7 @@ export default function AnalyticsPage() {
     return totalExpenses(transactions) / active.length;
   }, [series, transactions]);
 
-  const health = useMemo(() => {
+  const health = (() => {
     const checks: { label: string; ok: boolean; detail: string }[] = [
       { label: "Savings rate ≥ 20%", ok: rate >= 20, detail: `Currently ${Math.round(rate)}% in the selected range.` },
       { label: "Positive cash flow", ok: net > 0, detail: net > 0 ? "Income exceeds expenses." : "Expenses exceed income." },
@@ -116,7 +116,7 @@ export default function AnalyticsPage() {
     ];
     const score = Math.round((checks.filter((c) => c.ok).length / checks.length) * 100);
     return { checks, score };
-  }, [rate, net, income]);
+  })();
 
   const empty = inRangeTxns.length === 0;
 
